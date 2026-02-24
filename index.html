@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>銀河の子どもたち: 未知の惑星への冒険</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #1a1a2e;
+      --text-primary: #e0ddd5;
+      --text-secondary: #8a8a9a;
+      --accent: #4a9eff;
+      --accent-dim: #2a5a9a;
+      --gold: #c4a35a;
+      --chapter-border: #2a2a3e;
+      --serif: 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+      --sans: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.95;
+      min-height: 100vh;
+    }
+
+    /* ─── Header ─── */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 100px 20px 80px;
+      background: linear-gradient(180deg, #1a2a4a 0%, #0f1a2f 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(120,180,255,0.15) 0%, transparent 70%);
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      text-shadow: 0 2px 20px rgba(100,160,255,0.3);
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .hero-sub {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: #b0c4de;
+      letter-spacing: 0.15em;
+    }
+    .hero-line {
+      width: 60px; height: 1px;
+      background: var(--gold);
+      margin: 28px auto 0;
+    }
+
+    /* ─── Digest Carousel ─── */
+    .carousel-wrap {
+      background: linear-gradient(180deg, #0f1a2f 0%, #0a0e18 100%);
+      padding: 24px 0 20px;
+      overflow: hidden;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 calc((100vw - min(85vw, 600px)) / 2);
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-slide {
+      flex: 0 0 min(85vw, 280px);
+      scroll-snap-align: center;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      transition: transform 0.2s;
+      aspect-ratio: 3/2;
+    }
+    .carousel-slide:active { transform: scale(0.97); }
+    .carousel-slide img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .carousel-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      padding: 28px 12px 10px;
+      color: #fff;
+      font-size: 0.85rem;
+      font-family: var(--serif);
+      line-height: 1.4;
+    }
+    .carousel-ch {
+      display: inline-block;
+      font-size: 0.7rem;
+      color: var(--gold);
+      margin-right: 6px;
+      font-family: var(--sans);
+      letter-spacing: 0.06em;
+    }
+    .carousel-dots {
+      text-align: center;
+      padding-top: 12px;
+    }
+    .carousel-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      margin: 0 4px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .carousel-dot.active {
+      background: var(--gold);
+      transform: scale(1.3);
+    }
+    @media (min-width: 600px) {
+      .carousel-slide { flex: 0 0 280px; }
+      .carousel-track { padding: 0 calc((100vw - 900px) / 2); gap: 18px; }
+    }
+
+    /* ─── Navigation ─── */
+    .nav-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--chapter-border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      overflow-x: auto;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+    }
+    .nav-bar .nav-title {
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+      margin-right: 8px;
+    }
+    .nav-bar a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    .nav-bar a:hover {
+      color: var(--accent);
+      background: rgba(74,158,255,0.1);
+    }
+
+    /* ─── TOC ─── */
+    .toc {
+      max-width: 700px;
+      margin: 60px auto 40px;
+      padding: 0 20px;
+    }
+    .toc h3 {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .toc-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 14px 18px;
+      color: var(--text-primary);
+      text-decoration: none;
+      border-left: 2px solid var(--chapter-border);
+      transition: all 0.25s;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+    }
+    .toc-item:hover {
+      border-color: var(--accent);
+      background: rgba(74,158,255,0.04);
+      padding-left: 24px;
+    }
+    .toc-num {
+      font-size: 0.75rem;
+      color: var(--accent-dim);
+      font-weight: 700;
+      min-width: 20px;
+    }
+
+    /* ─── Characters ─── */
+    .characters {
+      max-width: 700px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+    }
+    .characters h3 {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .char-card {
+      background: var(--bg-card);
+      border: 1px solid var(--chapter-border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .char-name {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .char-meta {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .char-meta span {
+      background: rgba(74,158,255,0.1);
+      padding: 1px 8px;
+      border-radius: 4px;
+    }
+    .char-appearance {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 6px;
+      border-left: 2px solid var(--chapter-border);
+      padding-left: 10px;
+    }
+    .char-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ─── Divider ─── */
+    .section-divider {
+      width: 40px; height: 1px;
+      background: var(--chapter-border);
+      margin: 0 auto;
+    }
+
+    /* ─── Chapter ─── */
+    .chapter {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 80px 20px;
+      border-top: 1px solid var(--chapter-border);
+    }
+    .chapter-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .chapter-number {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: var(--accent-dim);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .chapter-title {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .chapter-image {
+      margin: 0 -20px 40px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--chapter-border);
+    }
+    .chapter-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      opacity: 0.92;
+    }
+    .chapter-body p {
+      margin-bottom: 1.2em;
+      text-indent: 1em;
+      text-align: justify;
+    }
+    .chapter-body p:empty {
+      display: none;
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      text-align: center;
+      padding: 60px 20px;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--chapter-border);
+    }
+
+    /* ─── Reading mode toggle ─── */
+    .mode-toggle {
+      position: fixed; bottom: 20px; right: 20px; z-index: 200;
+      background: var(--bg-card);
+      border: 1px solid var(--chapter-border);
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+
+
+    /* ─── Light mode ─── */
+    body.light {
+      --bg-primary: #f5f0e8;
+      --bg-secondary: #ebe5d9;
+      --bg-card: #fff;
+      --text-primary: #2a2a2a;
+      --text-secondary: #6a6a6a;
+      --chapter-border: #d5cfc3;
+      --accent: #2563eb;
+      --accent-dim: #6b9eff;
+      --gold: #8a6d2b;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 600px) {
+      body { font-size: 15px; }
+      .chapter { padding: 50px 16px; }
+    }
+
+    /* ─── Scroll progress ─── */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; z-index: 200;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      width: 0%;
+      transition: width 0.1s;
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="progress"></div>
+
+  <header class="hero">
+    <h1 class="hero-title">銀河の子どもたち: 未知の惑星への冒険</h1>
+    <p class="hero-sub">GENERATED WITH LOCAL AI — LOCAL LLM + STABLE DIFFUSION</p>
+    <div class="hero-line"></div>
+  </header>
+
+  <nav class="nav-bar">
+    <span class="nav-title">目次</span>
+    <a href="#chapter-1">第1章</a><a href="#chapter-2">第2章</a><a href="#chapter-3">第3章</a><a href="#chapter-4">第4章</a><a href="#chapter-5">第5章</a><a href="#chapter-6">第6章</a><a href="#chapter-7">第7章</a><a href="#chapter-8">第8章</a>
+  </nav>
+
+  <div class="toc">
+    <h3>— 目次 —</h3>
+        <a href="#chapter-1" class="toc-item"><span class="toc-num">1</span><span class="toc-label">宇宙船の不時着: 新たな惑星へ</span></a>
+        <a href="#chapter-2" class="toc-item"><span class="toc-num">2</span><span class="toc-label">未知の生物との出会い</span></a>
+        <a href="#chapter-3" class="toc-item"><span class="toc-num">3</span><span class="toc-label">エネルギー探しの旅</span></a>
+        <a href="#chapter-4" class="toc-item"><span class="toc-num">4</span><span class="toc-label">敵対的な環境への挑戦</span></a>
+        <a href="#chapter-5" class="toc-item"><span class="toc-num">5</span><span class="toc-label">古代文明の謎</span></a>
+        <a href="#chapter-6" class="toc-item"><span class="toc-num">6</span><span class="toc-label">宇宙船の修理完了</span></a>
+        <a href="#chapter-7" class="toc-item"><span class="toc-num">7</span><span class="toc-label">帰還への準備</span></a>
+        <a href="#chapter-8" class="toc-item"><span class="toc-num">8</span><span class="toc-label">地球への帰還</span></a>
+  </div>
+
+  <div class="characters">
+    <h3>— 登場人物 —</h3>
+    <div class="char-grid">
+      <div class="char-card">
+        <div class="char-name">リナ</div>
+        <div class="char-meta"><span>主人公</span><span>10歳</span></div>
+        <div class="char-appearance">短い黒髪に明るい瞳の10歳の少女。宇宙船の操縦士見習い。
+常に探検グッズをポケットに詰め込んでいる。</div>
+        <div class="char-desc">元気で好奇心旺盛。困難に直面しても前向きに挑戦する。</div>
+      </div>
+      <div class="char-card">
+        <div class="char-name">カイ</div>
+        <div class="char-meta"><span>サブキャラ</span><span>9歳</span></div>
+        <div class="char-appearance">丸眼鏡をかけた9歳の少年。科学知識に詳しい。
+小さくても頼れる仲間として行動する。</div>
+        <div class="char-desc">落ち着いていて知的。周囲を気づかう優しさを持つ。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <main>
+
+    <section class="chapter" id="chapter-1">
+      <div class="chapter-header">
+        <span class="chapter-number">第1章</span>
+        <h2 class="chapter-title">宇宙船の不時着: 新たな惑星へ</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第1章　宇宙船の不時着: 新たな惑星へ  </p>
+        <p>警報ブザーが金属の歯軋みを立て、窓外の空は血走る赤と紫に染まっていた。リナは両手でコンソールを掴み、汗が首筋を伝う。カイが緩衝装置のレバーを操る指先は白く、静電気のようなザラつきが肌に刺す。  </p>
+        <p>船体が激突し、金属の隆起が砂塵を巻き上げる。外の視界は粒子で埋もれ、遠くで異音が震える。リナの耳に、故障した通信機が断続的なノイズを刻む。カイは呼吸を整え、酸素ボンベのバルブを確認する。  </p>
+        <p>衝撃でコンソールが煙に包まれ、ディスプレイは緑色の波に揺れる。リナは足場を探し、カイの手を引いて瓦礫の間を這う。外の風は冷たく、砂粒が肌に刺さる。  </p>
+        <p>「大丈夫か？」リナが耳元で囁く。カイは頷き、ヘルメットのストラップを締め直す。  </p>
+        <p>地面に散らばる金属片から、異様な光が漏れる。青白い結晶が脈打ち、リナの胸に冷気を伝える。  </p>
+        <p>「エネルギー残量は十五分」カイが呟く。リナは息を詰め、コンソールのスイッチを操る。  </p>
+        <p>外では低音の唸りが響き、地面から湧き上がる蒸気が銀色に輝く。リナは視線をそらし、カイが周囲を探す。  </p>
+        <p>「何かいる？」カイが耳を澄ます。静寂が返事で、砂塵が静かに舞い散る。  </p>
+        <p>リナは地面に這いつくばり、手で粘土を掴む。温度は零下十度だが、体温がじわりと伝わる。  </p>
+        <p>「行こう」カイが立ち上がり、リナの肩に手を載せる。  </p>
+        <p>夜空が広がり、星が無数に瞬く。リナは足を引きずり、カイの後を追う。  </p>
+        <p>銀河の子どもたち: 未知の惑星へ  </p>
+        <p>外は静寂に包まれ、太陽の光が砂塵に反射して銀河のように散り散りになる。リナは地面に這いつくばり、エネルギー計を眺めた。残りは十五分。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-2">
+      <div class="chapter-header">
+        <span class="chapter-number">第2章</span>
+        <h2 class="chapter-title">未知の生物との出会い</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第2章　未知の生物との出会い  </p>
+
+        <p>森の奥は薄明かりに包まれていた。樹皮の剥げた幹が露出する地面を、冷たい風が駆け抜ける。その風に混じり、雨粒が樹皮を叩く音と、遠くで静かに響く宇宙船の警告ブザー。リナは息を詰め、その音の振動が腕に伝わるのを感じた。空気は湿り、土の匂いと、微かに甘い花の香りが交差する。  </p>
+
+        <p>カイは丸眼鏡のレンズを押さえ、足元の苔を観察した。その表面に、何か光るものが動いている。銀色の糸が風に揺れるように、淡い紫色の影が浮かび上がる。リナは足を止め、カイの視線の先を追った。その影は、幹から幹へと滑るように移動し、次第に形を成していく。  </p>
+
+        <p>リナの手が震えた。ポケットから出していた探検用のライトが、その影に当たった。紫色の光が、細長い体の輪郭を浮かび上がらせた。その体は滑らかで、触れるほどに冷たく、表面はわずかに湿り気を含んでいる。リナは息を飲み、ライトを消した。暗闇の中で、生物は静かに息を吐いた。その音は、心臓の鼓動よりも低く、森の木々が揺れる音と重なる。  </p>
+
+        <p>カイが小さく息を吐き、リナの肩を揺らした。リナはゆっくりと手を伸ばし、指先を生物の横に置いた。生物は目を開けた。その目は、青みがかった光を宿し、瞬きを一回。リナの手が、わずかに近づく。生物は動かず、ただ見つめ続けた。  </p>
+
+        <p>リナは、その皮膚に触れた。冷たさはなく、かすかに温もりを感じる。触れるたびに、生物は息を深く吐き、その音が森に響く。リナの指は、生物の背中を伝い、ゆっくりと移動した。生物は、その体をリナに向け、何かを伝えるかのように、ゆっくりと回転した。  </p>
+
+        <p>カイは、リナの手を取り、生物の目の前に差し出した。生物は、カイの手を、優しく包み込むように握った。リナは、その感触を感じ、笑顔を浮かべた。その笑顔は、雨で濡れた土の上に、わずかに光る。  </p>
+
+        <p>風が再び吹き、木々がざわめく。リナとカイは、生物の隣を歩き出した。その背中は、まだリナの手の熱を伝えている。リナは、ポケットから探検用の笛を取り出し、一度だけ吹いた。その音は、生物が反応し、ゆっくりと頭を傾けた。  </p>
+
+        <p>森の奥では、新しい生物の息吹が、リナたちの心を温めていた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-3">
+      <div class="chapter-header">
+        <span class="chapter-number">第3章</span>
+        <h2 class="chapter-title">エネルギー探しの旅</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第3章　エネルギー探しの旅</p>
+
+        <p>天空は薄紅に染まり、地面には鋭い結晶が無数に散在。そよ風が砂漠の骨を撫でる音が、宇宙船の破損した翼からも聞こえる。気温は氷点下だが、リナの手袋の中は体温で温もりを保つ。カイはメガネの奥で星の地図を広げ、リナはポケットの探検セットを握りしめる。空気は金属の酸化臭と、どこか甘い花のような香りが混ざる。光る粒子が反射し、視界が滲む。高周波の音が耳の奥に響く。</p>
+
+        <p>洞窟の入り口は、鋭い棘が地面から立ち上がり、赤い光を放つ。リナは一歩踏み出し、カイが「慎重に」とつぶやく。中は暗く、天井からは銀色の滴がゆっくりと落ちる。空気は冷たく、硫黄のような香りが鼻孔を刺激する。リナは懐中電灯を点け、滴が岩に当たる音を耳にする。すると、地面に光る結晶を発見。カイは「これは！」と叫び、メガネでデータを分析。リナは結晶に手を伸ばし、体温が伝わる感覚を覚える。光が脈打ち、船の警告音が静かになる。カイは「このままでは壊れる」とつぶやき、リナは結晶を抱え、外へ走り出す。</p>
+
+        <p>岩肌に食い込む結晶の輝きが、足元を照らす。リナは滑りそうになり、カイが支える。空気は再び甘い花の香りに変わり、風が結晶を揺らす。リナは息を止め、カイは結晶を測定する。数値が急上昇し、リナは「これで修理できる」と声に出す。しかし、洞窟の天井がゆっくりと崩れ始める。リナは結晶を頭上に掲げ、カイは「逃げろ」と叫ぶ。2人は岩の隙間を駆け抜け、結晶が光を放ちながら地面に落ちる。その光が、遠くの空に消えていく。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-4">
+      <div class="chapter-header">
+        <span class="chapter-number">第4章</span>
+        <h2 class="chapter-title">敵対的な環境への挑戦</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第4章　敵対的な環境への挑戦  </p>
+
+        <p>銀河の子どもたちが立つ地平線には、黒い雲が血のように広がり、氷の粒が鋭い音を立てて舞い散る。風は鉄の塊を引きずるように砂を掻き集め、地面に凹みを刻んでいく。空気は氷点下十度を下回り、呼吸をするたびに肺が縮む。リナはポケットから採取した結晶を掌に押し当て、微かな温もりを感じる。その光が砂塵に反射し、一帯を赤く染め上げた。  </p>
+
+        <p>カイは岩を二つに割り、中から鉄分を含む粉を取り出す。指先でその粉を結晶の表面に塗り、微かな閃光が起きる。リナはその光を頼りに、風に煽られる枯れ枝を杭代わりに突き刺す。彼女の手は震えるが、目は前だけを向いている。  </p>
+
+        <p>「この向きで」カイは声に震えを押し殺し、地図を指差す。「風向きが変わる前に、南側の岩陰を塞げ」  </p>
+
+        <p>リナは頷き、枝を地面に打ち込む。一本、二本と続け、体を曲げて土を盛る。その動作に合わせ、結晶の光が砂塵を払い、作業区域を照らす。風が一時的に弱まり、リナは息を整える。その隙にカイは結晶を岩陰に押し込み、エネルギーの流れを整える。  </p>
+
+        <p>「もう十分だ」カイは低く呟き、杖を地面に突き刺す。リナはその言葉を聞くと、勢いよく腰を上げて土をかき込む。風が再び吹き荒れ、砂が崩れそうになるが、二人で手を組み、結晶の光を指先で追う。その光が道標となり、作業が進む。  </p>
+
+        <p>三十分が経ち、シェルターの骨格が完成する。リナは結晶を頭上に掲げ、風の強さを計る。カイはその光を目で追い、微かな変化に気づく。  </p>
+
+        <p>「エネルギーの流れが安定した」カイは静かに言う。リナは頷き、結晶の光を自分の目に焼き付ける。風はまだ吹き荒れるが、シェルターが完成した安堵が、二人の心に静かな熱を宿す。  </p>
+
+        <p>夜が更け、星が次第に見え始める。リナは結晶の光を消し、真っ暗な中でカイと向き合う。風の音だけが聞こえ、そのリズムが二人の呼吸と同調する。  </p>
+
+        <p>（続く）</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-5">
+      <div class="chapter-header">
+        <span class="chapter-number">第5章</span>
+        <h2 class="chapter-title">古代文明の謎</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第5章　古代文明の謎</p>
+
+        <p>氷柱が風に削られ、地表を霧が這う。-18℃の空気が肺を刺す。結晶の光は消え、シェルターの内側から漏れる赤い輝きが壁に描く影は、雪解けの汚水のように流れる。リナは足元の氷を蹴り、カイが握る地図に指を滑らす。風の音は蜂の羽音に変わり、遠くで何かが唸る。</p>
+
+        <p>遺跡の入り口は、氷の亀裂を押し広げたような形状。表面には青白い鉱物が脈打ち、リナの指先が触れると冷気が凍る。カイはレンズで刻印を分析し、指でなぞる。-20℃の空気の中、彼の丸眼鏡が曇る。リナは結晶片を掌にのせ、カイの肩に手を添える。彼の息遣いが聞こえる。風が止み、静寂が広がる。</p>
+
+        <p>石畳の道を進み、ドーム状の建造物が現れる。表面は錆びた金属と有機物が融合し、発光ダイオードのような模様が脈打つ。リナは足を止め、結晶片を投げて光を反射させる。カイは腰のポケットから小型センサーを取り出し、画面に数値を表示する。風の向きが変わり、氷の塊が砕ける音がする。</p>
+
+        <p>ドーム内に足を踏み入れると、天井からぶら下がる球体が光を放つ。リナは球体の影が壁に動くのを見て、指でなぞる。カイはセンサーを球体に近づけ、数値が赤く点滅する。風が再び吹き込み、氷の壁が鳴る。リナは結晶片を球体に押し当て、カイは腕を伸ばして手を添える。光が閃き、ドームの内側に模様が浮かび上がる。</p>
+
+        <p>模様は二人の足跡と一致し、床から振動が伝わる。リナは息を止め、カイの手に触れる。風が止み、静寂が広がる。球体の光が変化し、地図に新たな道が現れる。リナは足を運び、カイはセンサーを確認する。風が再び吹き、雪が舞い散る。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-6">
+      <div class="chapter-header">
+        <span class="chapter-number">第6章</span>
+        <h2 class="chapter-title">宇宙船の修理完了</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第6章　宇宙船の修理完了</p>
+
+        <p>極寒の宇宙空間に浮かぶ廃船の残骸。凍てつく霧が青白い星の光を半透明に曲げ、金属の骨組みを幽玄の宮殿のように映し出す。リナは指先で凍傷の跡をなぞり、カイは懐中電灯の光を配線の亀裂に集中させる。彼らの呼吸が凍てた空気を震わせ、静寂が重い足音を吸い込む。</p>
+
+        <p>宇宙船の胴体に這い上がるようにして、リナは冷たい金属の表面に手を押し付ける。彼女の指に伝わる振動が、古代文明のセンサー技術と現代の電流制御を融合させる合図だった。カイは小型診断器を起動させ、赤外線で損傷部位を可視化。画面には断続的な点滅が映るが、リナはそれを無視し、代わりに氷結した配管を指で押し上げる。</p>
+
+        <p>「この部分、熱を逃がしすぎてる」カイが囁く。その声は凍てつく空間に消えてしまいそうなほど小さい。リナは頷き、凍結した配管を指でゆっくりと解きほぐす。氷の欠片が宇宙の暗闇に散り、代わりに金属の輝きが現れる。彼女の掌には、まるで星の粉のような微細な結晶が付着し、冷たい風に舞い散る。</p>
+
+        <p>突然、配管から微かな蒸気が噴出。リナはその熱を手のひらで感じ、カイは診断器の数値が急上昇するのを確認する。二人の息遣いが同調し、宇宙船の心臓部であるエネルギーコアに電流が流れ始める。その音は、まるで氷河が溶けるような低い唸り。リナの心臓が、その振動と同期するかのように鼓動を速める。</p>
+
+        <p>宇宙船の再起動に成功した瞬間、全身を走る電撃が肌を刺す。リナは思わず目を閉じ、カイと手を握り締める。その感触が、氷の風と静寂を打ち砕く。画面には宇宙の広大な空間が広がり、無数の星が彼らを包み込む。しかし、宇宙船はまだ完全に復活していない。コアの光は不安定に脈打ち、リナはそのリズムに合わせて深呼吸を繰り返す。</p>
+
+        <p>再び宇宙への旅へと向かう準備が整う。しかし、その先に待つのは未知の惑星だけではない。宇宙船の心臓は、まだ完全に目覚めてはいなかった。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-7">
+      <div class="chapter-header">
+        <span class="chapter-number">第7章</span>
+        <h2 class="chapter-title">帰還への準備</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第7章　帰還への準備</p>
+
+        <p>夜が深まるにつけ、空の色は藍に染まり、月光が岩肌に刻まれた溝を、足元の砂が揺らめく音と共に伝える。風が砂を巻き上げ、乾いた電気的な香りが鼻腔に沁みた。リナは手袋の指先で冷たい石をなぞり、カイは丸眼鏡の縁についたほこりをそっと払った。地表の資源は枯れ果て、最後の希望は光る結晶に宿っていた。</p>
+
+        <p>「ここだ」とカイが囁き、掌にのせた石を研磨する。表面は脆く、指先が触れるたびに微かな光が放たれる。リナは息をひそめ、岩の割れ目から伸びる根を観察した。それは青白い輝きを湛え、風に揺れるたびに影を描く。周囲の草は枯れ、土は赤土に覆われていたが、この結晶だけが生き残りを賭して輝いていた。</p>
+
+        <p>「触るな」とカイが急かすが、リナは結晶を掴み、引き抜こうとする。だが岩肌は固く、根が抜けない。風が砂を巻き上げ、光が揺れた。カイはリナの肩に手を置き、静かに呼びかける。二人の息が合い、ゆっくりと結晶を岩から離した。表面に傷がつくと光が途絶える。リナは息を詰め、慎重に引き抜いた。</p>
+
+        <p>結晶は小さな球体で、掌に収まるサイズ。リナは袋に入れ、カイはデータ端末で分析を始める。画面に映る数値は微増する。風が止み、空気が澄んだ。リナは袋を確認し、笑みを浮かべた。カイは頷き、小さく手を挙げる。船のエネルギーは枯れ始め、この資源が最後の糧となる。</p>
+
+        <p>「これで十分か？」とリナが尋ね、カイは頷く。結晶を船のハッチに運び、リナはシールを剥がす。風が再び吹き、砂が舞い上がる。二人は息を合わせ、結晶をハッチに押し込む。光が船内に漏れ、微かな青白い輝きが広がった。リナは耳を澄ませ、風の音を聞く。船の心臓が弱々しく鼓動する。カイはデータを保存し、静かに微笑んだ。結晶の光が船室に残り、二人はその輝きを静かに見つめた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-8">
+      <div class="chapter-header">
+        <span class="chapter-number">第8章</span>
+        <h2 class="chapter-title">地球への帰還</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第8章　地球への帰還</p>
+
+        <p>宇宙船の窓から、地球が巨大な青い球として迫ってくる。上層大気の層を抜けると、太陽光が大気の粒子に散乱され、緑と灰色の帯が渦巻く。空気は冷たく、窓ガラスに結露がしんとし、その表面を滑る水滴が微かな音を立てる。リナは手を伸ばし、結露のついた窓を指先でなぞる。水滴が彼女の指に張り付き、冷たさが指先から腕へと伝わる。目を細め、船外の景色に夢中になる。</p>
+
+        <p>カイはデータパネルに目を落とし、数値を静かに追う。画面のグラフが上昇し、エネルギー残量が増加するのを確認する。彼の声は低く、安心の息を漏らす。リナは窓枠に寄りかかり、カイに尋ねる。「これで十分か？」カイは頷き、指先でグラフをなぞる。水滴が再びリナの手に落ち、彼女はそれを舌で舐める。冷たい感覚が口の中に広がり、宇宙の広がりを思い出す。</p>
+
+        <p>大気圏に突入する頃、船体に熱がこもり、金属がくすぶる音が響く。窓ガラスは歪み、外の世界が一瞬、炎のような赤に染まる。リナは目を閉じ、耳を傾ける。金属の鳴き声と、地球の鼓動が混ざり合う。カイは冷却パネルに手をかけ、汗を拭う。その手つきは慣れており、経験が滲んでいる。</p>
+
+        <p>降下が進むと、雲が割れ、空が青く見える。リナは窓から手を放し、両手を空に伸ばす。冷たい風が頬を撫で、髪の毛を翻す。カイは彼女の肩に手を置き、静かに微笑む。その表情は無言だが、喜びが伝わる。二人は船体の揺れに身を委ね、地球の上に降り立つ瞬間を待つ。</p>
+
+        <p>着陸装置が作動し、振動が船内を伝う。リナは足を踏ん張り、カイの手を握る。外は静けさが支配し、風が草木を揺らす。地球の土の香りが鼻腔をくすぐり、リナは思わず息を飲む。カイは彼女の肩に頭を預け、目を閉じる。その静かな安堵が、長い旅の終わりを告げる。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>銀河の子どもたち: 未知の惑星への冒険</p>
+    <p>Generated locally with Local LLM + Stable Diffusion</p>
+  </footer>
+
+
+  </button>
+
+  <button class="mode-toggle" onclick="toggleMode()">🌗 表示切替</button>
+
+  <script>
+    // Reading mode
+    function toggleMode() {
+      document.body.classList.toggle('light');
+    }
+    if (localStorage.getItem('mode') === 'light') document.body.classList.add('light');
+
+    // Scroll progress
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('progress').style.width = pct + '%';
+    });
+
+    // === TTS (Web Speech API) ===
+
+    document.querySelectorAll('.chapter').forEach((sec, i) => {
+      const b = sec.querySelector('.chapter-body');
+      const t = sec.querySelector('.chapter-title');
+        title: t ? t.textContent : ('Ch.' + (i+1)),
+        text: b.textContent.trim(), el: sec
+      });
+    });
+
+      if (!synth) { alert('Speech not supported'); return; }
+      const sy = window.scrollY + window.innerHeight / 3;
+      let cl = 0;
+    }
+
+      synth.cancel();
+      ch.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Split by Japanese sentence endings for reliable playback
+      const sents = ch.text.match(/[^。！？
+]+[。！？]?/g) || [ch.text];
+      let si = 0;
+
+      function next() {
+        if (si >= sents.length) {
+          return;
+        }
+        const vs = synth.getVoices();
+        const jv = vs.find(v => v.lang && v.lang.startsWith('ja'));
+        if (jv) u.voice = jv;
+        u.onend = () => { si++; next(); };
+        u.onerror = () => { si++; next(); };
+        synth.speak(u);
+      }
+      next();
+    }
+
+      } else {
+      }
+    }
+
+    }
+
+      document.getElementById('ttsSpeedVal').textContent = v + 'x';
+    }
+    if (synth) synth.onvoiceschanged = () => synth.getVoices();
+
+    /* ─── Carousel ─── */
+    (function() {
+      const track = document.getElementById('carouselTrack');
+      if (!track) return;
+      const dots = track.parentElement.querySelectorAll('.carousel-dot');
+      const slides = track.querySelectorAll('.carousel-slide');
+      if (slides.length < 1) return;
+      function updateDots() {
+        const sw = slides[0].offsetWidth + 14;
+        const idx = Math.round(track.scrollLeft / sw);
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+      track.addEventListener('scroll', updateDots, { passive: true });
+      dots.forEach(d => d.addEventListener('click', () => {
+        const sw = slides[0].offsetWidth + 14;
+        track.scrollTo({ left: parseInt(d.dataset.idx) * sw, behavior: 'smooth' });
+      }));
+      let paused = false, timer = setInterval(() => {
+        if (paused) return;
+        const sw = slides[0].offsetWidth + 14;
+        const mx = track.scrollWidth - track.clientWidth;
+        const nx = track.scrollLeft + sw;
+        track.scrollTo({ left: nx > mx ? 0 : nx, behavior: 'smooth' });
+      }, 4000);
+      track.addEventListener('touchstart', () => { paused = true; clearInterval(timer); }, { passive: true });
+      track.addEventListener('touchend', () => {
+        paused = false;
+        timer = setInterval(() => {
+          if (paused) return;
+          const sw = slides[0].offsetWidth + 14;
+          const mx = track.scrollWidth - track.clientWidth;
+          const nx = track.scrollLeft + sw;
+          track.scrollTo({ left: nx > mx ? 0 : nx, behavior: 'smooth' });
+        }, 4000);
+      }, { passive: true });
+    })();
+
+  </script>
+</body>
+</html>
